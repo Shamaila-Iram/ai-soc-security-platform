@@ -1,0 +1,27 @@
+services:
+
+  alert-service:
+    build: ./services/alert-service
+    ports:
+      - "7001:7001"
+
+  threat-service:
+    build: ./services/threat-service
+    ports:
+      - "7002:7002"
+
+  ai-engine:
+    build: ./services/ai-engine
+    ports:
+      - "7003:7003"
+
+  gateway:
+    image: nginx
+    ports:
+      - "9091:80"
+    volumes:
+      - ./api-gateway/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - alert-service
+      - threat-service
+      - ai-engine
